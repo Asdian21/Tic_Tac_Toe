@@ -1,0 +1,99 @@
+:root {
+    --white: #e0e5ec;
+    --grey: #a3b1c6;
+    --coal: #555;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+    gap: 20px;
+}
+
+.cell {
+    background-color: var(--white);
+    border-radius: 20px;
+    box-shadow: 9px 9px 16px var(--grey), 
+            -9px -9px 16px white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: all 2s ease;
+}
+
+.cell.x::after {
+    content: "X";
+    color: var(--coal);
+}
+
+.cell.o::after {
+    content: "O";
+    color: var(--coal);
+}
+
+
+.cell:hover {
+    transform: scale(1.05);
+    box-shadow: 9px 9px 16px var(--grey), 
+            -9px -9px 16px white;
+}
+
+.winning-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: var(--white);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 9px 9px 16px var(--grey), 
+            -9px -9px 16px white;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+}
+
+.winning-message.show {
+    display: flex;
+}
+
+.winning-message button {
+    margin-top: 20px;
+    background-color: var(--white);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    box-shadow: 9px 9px 16px var(--grey), 
+            -9px -9px 16px white;
+    cursor: pointer;
+}
+
+@media (max-width: 500px) {
+    .board {
+        grid-template-columns: repeat(3, 70px);
+        grid-template-rows: repeat(3, 70px);
+        gap: 15px;
+    }
+    .cell {
+        font-size: 1.5rem;
+    }
+}
